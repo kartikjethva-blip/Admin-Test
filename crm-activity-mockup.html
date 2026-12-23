@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en" class="theme-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRM Activity — UI Mockup (Static)</title>
+    <!-- Share this single file: open in any browser, no server or build needed. -->
+    <style>
+      /* ---------- Theme tokens (copied from src/styles/globals.css) ---------- */
+      :root.theme-light {
+        --color-primary: 52 62 130;
+        --color-primary-hex: #343e82;
+        --color-secondary: 56 189 248;
+        --color-accent: 249 115 22;
+        --color-background: 248 250 252;
+        --color-background-secondary: 241 245 249;
+        --color-chrome: 255 255 255;
+        --color-surface: 255 255 255;
+        --color-surface-elevated: 248 250 252;
+        --color-surface-hover: 243 244 246;
+        --color-surface-active: 241 245 249;
+        --color-muted: 241 245 249;
+        --color-border: 229 231 235;
+        --color-divider: 226 232 240;
+        --color-foreground: 15 23 42;
+        --color-foreground-secondary: 71 85 105;
+        --color-foreground-muted: 71 85 105;
+        --color-foreground-disabled: 148 163 184;
+        --color-foreground-inverted: 248 250 252;
+        --color-success: 34 197 94;
+        --color-warning: 245 158 11;
+        --color-error: 239 68 68;
+        --color-info: 56 189 248;
+        --color-link: 37 99 235;
+        color-scheme: light;
+      }
+      :root.theme-dark {
+        --color-primary: 59 130 246;
+        --color-primary-hex: #3b82f6;
+        --color-secondary: 56 189 248;
+        --color-accent: 249 115 22;
+        --color-background: 13 13 13;
+        --color-background-secondary: 20 20 20;
+        --color-chrome: 26 26 26;
+        --color-surface: 26 26 26;
+        --color-surface-elevated: 32 32 32;
+        --color-surface-hover: 34 34 34;
+        --color-surface-active: 31 31 31;
+        --color-muted: 42 42 42;
+        --color-border: 42 42 42;
+        --color-divider: 38 38 38;
+        --color-foreground: 230 230 230;
+        --color-foreground-secondary: 163 163 163;
+        --color-foreground-muted: 115 115 115;
+        --color-foreground-disabled: 82 82 82;
+        --color-foreground-inverted: 13 13 13;
+        --color-success: 34 197 94;
+        --color-warning: 245 158 11;
+        --color-error: 239 68 68;
+        --color-info: 56 189 248;
+        --color-link: 96 165 250;
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        font-family:
+          "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+        background: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        -webkit-font-smoothing: antialiased;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      svg {
+        display: block;
+      }
+      ::-webkit-scrollbar {
+        height: 10px;
+        width: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgb(var(--color-border) / 0.6);
+        border-radius: 20px;
+      }
+
+      /* ---------- App shell ---------- */
+      .shell {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .sidebar {
+        width: 208px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        background: rgb(var(--color-chrome));
+        border-right: 1px solid rgb(var(--color-border) / 0.8);
+      }
+      .sidebar-header {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        border-bottom: 1px solid rgb(var(--color-border) / 0.6);
+        color: rgb(var(--color-foreground));
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        font-size: 15px;
+      }
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+      }
+      .sidebar-nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: rgb(var(--color-foreground-muted));
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .nav-item svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      .nav-item:hover {
+        background: rgb(var(--color-muted) / 0.4);
+        color: rgb(var(--color-foreground));
+      }
+      .nav-item.active {
+        background: rgb(var(--color-primary) / 0.1);
+        color: rgb(var(--color-primary));
+        font-weight: 500;
+        border-left-color: rgb(var(--color-primary));
+        box-shadow: 0 1px 2px rgb(var(--color-foreground) / 0.06);
+      }
+      .nav-item.active svg {
+        color: rgb(var(--color-primary));
+      }
+
+      .content-column {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* ---------- Top bar ---------- */
+      .top-bar {
+        flex-shrink: 0;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 32px;
+        background: rgb(var(--color-surface));
+        border-bottom: 1px solid rgb(var(--color-border));
+      }
+      .top-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        color: rgb(var(--color-foreground));
+        transition:
+          background 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .icon-btn.icon-btn--ghost {
+        border-color: transparent;
+        background: transparent;
+      }
+      .icon-btn:hover:not(:disabled) {
+        background: rgb(var(--color-muted) / 0.5);
+      }
+      .icon-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .icon-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .module-name {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .top-bar-center {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      .chip-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        background: rgb(var(--color-primary) / 0.1);
+        color: rgb(var(--color-primary));
+        white-space: nowrap;
+      }
+      .top-bar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .top-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        color: rgb(var(--color-foreground-muted));
+        font-size: 13px;
+        min-width: 230px;
+      }
+      .top-search svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      .avatar {
+        position: relative;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(
+          135deg,
+          rgb(var(--color-primary)),
+          rgb(var(--color-secondary))
+        );
+      }
+      .avatar .dot {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 2px solid rgb(var(--color-surface));
+        background: rgb(var(--color-success));
+      }
+
+      /* ---------- Page area ---------- */
+      .main-content {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        background: rgb(var(--color-background));
+        border: 1px solid rgb(var(--color-border));
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      /* ---------- Card header ---------- */
+      .card-header {
+        padding: 16px 24px;
+        border-bottom: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: rgb(var(--color-foreground));
+      }
+      .search-box {
+        position: relative;
+        flex: 1;
+        max-width: 420px;
+      }
+      .search-box svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        color: rgb(var(--color-foreground-muted));
+      }
+      .search-box input {
+        width: 100%;
+        padding: 10px 16px 10px 40px;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-muted));
+        color: rgb(var(--color-foreground));
+        font-size: 13px;
+        outline: none;
+        transition:
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .search-box input::placeholder {
+        color: rgb(var(--color-foreground-muted));
+      }
+      .search-box input:focus {
+        border-color: rgb(var(--color-primary));
+        box-shadow: 0 0 0 3px rgb(var(--color-primary) / 0.25);
+      }
+      .filter-wrap {
+        position: relative;
+      }
+      .filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        color: rgb(var(--color-foreground));
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .filter-btn:hover {
+        background: rgb(var(--color-muted) / 0.5);
+      }
+      .filter-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .filter-count {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Filter dropdown panel */
+      .filter-panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        z-index: 60;
+        width: 340px;
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        box-shadow: 0 18px 40px rgb(var(--color-foreground) / 0.16);
+        display: none;
+      }
+      .filter-panel.open {
+        display: block;
+      }
+      .filter-panel h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .filter-panel .hint {
+        margin: 0 0 16px;
+        font-size: 12px;
+        color: rgb(var(--color-foreground-muted));
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .field label .req {
+        color: #ef4444;
+        margin-left: 2px;
+      }
+      .field select,
+      .field input[type="date"] {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-background));
+        color: rgb(var(--color-foreground));
+        font-size: 13px;
+        outline: none;
+      }
+      .field select:focus,
+      .field input[type="date"]:focus {
+        border-color: rgb(var(--color-primary));
+        box-shadow: 0 0 0 3px rgb(var(--color-primary) / 0.2);
+      }
+      .date-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .date-row .to {
+        font-size: 12px;
+        color: rgb(var(--color-foreground-muted));
+        flex-shrink: 0;
+      }
+      .panel-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .panel-actions button {
+        flex: 1;
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        color: rgb(var(--color-foreground));
+      }
+      .panel-actions .apply {
+        background: rgb(var(--color-primary));
+        border-color: rgb(var(--color-primary));
+        color: #fff;
+      }
+
+      /* ---------- Active filter chips ---------- */
+      .chips-bar {
+        padding: 8px 24px;
+        border-bottom: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface) / 0.5);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        background: rgb(var(--color-primary) / 0.1);
+        color: rgb(var(--color-primary));
+        border: 1px solid rgb(var(--color-primary) / 0.25);
+      }
+      .chip .x {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 14px;
+        line-height: 1;
+        padding: 0;
+        opacity: 0.7;
+      }
+      .chip .x:hover {
+        opacity: 1;
+      }
+
+      /* ---------- Table ---------- */
+      .table-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+      }
+      table.data {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 13px;
+      }
+      table.data thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgb(var(--color-surface));
+        padding: 4px 12px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: rgb(var(--color-foreground));
+        border-bottom: 1px solid rgb(var(--color-border));
+        border-right: 1px solid rgb(var(--color-border));
+        white-space: nowrap;
+      }
+      table.data thead th:first-child {
+        border-left: 1px solid rgb(var(--color-border));
+      }
+      table.data th .th-inner {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      table.data tbody td {
+        padding: 10px 12px;
+        vertical-align: top;
+        border-bottom: 1px solid rgb(var(--color-border) / 0.6);
+        color: rgb(var(--color-foreground));
+      }
+      table.data tbody tr:hover {
+        background: rgb(var(--color-muted) / 0.3);
+      }
+      .cell {
+        max-width: 300px;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .muted {
+        color: rgb(var(--color-foreground-muted));
+      }
+      .link-cell {
+        color: rgb(var(--color-primary));
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .link-cell:hover {
+        text-decoration: underline;
+      }
+      .amount {
+        display: block;
+        text-align: right;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .pin {
+        width: 14px;
+        height: 14px;
+        color: #ef4444;
+        flex-shrink: 0;
+      }
+      .name-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .read-more {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        margin-left: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: rgb(var(--color-primary));
+      }
+      .read-more:hover {
+        text-decoration: underline;
+      }
+      .tag-pre {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgb(var(--color-muted));
+        color: rgb(var(--color-foreground-secondary));
+        white-space: nowrap;
+      }
+      .link-id {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ---------- Empty state ---------- */
+      .empty-state {
+        flex: 1;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 64px 24px;
+        gap: 8px;
+      }
+      .empty-state svg {
+        width: 64px;
+        height: 64px;
+        color: rgb(var(--color-foreground-disabled));
+      }
+      .empty-state h3 {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .empty-state p {
+        margin: 0;
+        max-width: 440px;
+        font-size: 13px;
+        color: rgb(var(--color-foreground-muted));
+      }
+
+      /* ---------- Pagination ---------- */
+      .pagination {
+        flex-shrink: 0;
+        position: sticky;
+        bottom: 0;
+        background: rgb(var(--color-surface));
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .pagination .showing {
+        font-size: 13px;
+        color: rgb(var(--color-foreground-muted));
+      }
+      .pager {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .page-btn {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--color-border));
+        background: rgb(var(--color-surface));
+        color: rgb(var(--color-foreground));
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .page-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .page-btn:hover:not(:disabled) {
+        background: rgb(var(--color-muted) / 0.5);
+      }
+      .page-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .page-btn.current {
+        background: rgb(var(--color-primary));
+        border-color: rgb(var(--color-primary));
+        color: #fff;
+      }
+
+      /* ---------- Mobile ---------- */
+      .mobile-only {
+        display: none;
+      }
+      @media (max-width: 1023px) {
+        .sidebar {
+          display: none;
+        }
+        .top-bar {
+          padding: 0 16px;
+        }
+        .top-bar-center,
+        .top-search {
+          display: none;
+        }
+      }
+      @media (max-width: 767px) {
+        .desktop-only {
+          display: none !important;
+        }
+        .mobile-only {
+          display: flex;
+        }
+        .card-header {
+          padding: 12px 16px;
+        }
+        .mobile-header {
+          flex-direction: column;
+          gap: 12px;
+          width: 100%;
+        }
+        .mobile-header .top-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+        }
+        .mobile-header .search-box {
+          max-width: none;
+        }
+        .chips-bar {
+          padding: 8px 16px;
+        }
+        .pagination {
+          padding: 12px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- ================= Sidebar (static nav) ================= -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+              <path
+                d="M33 1s-17 0-22.6 0C4.7 1 -1 10 0 14.3 1.6 10 6.6 8 10.7 8h18.6L33 1z"
+                fill="#E02D42"
+              />
+              <path
+                d="M28 10.7H11.7c-1 0-2.2.4-3.5 1a11 11 0 00-3.3 2C2.6 15.2.9 17.4 0 19.8A13 13 0 00.2 27.5a11.4 11.4 0 003.7 6.9 13.7 13.7 0 006.9 3.6c1.5.3 3.1.3 4.6.1 1-.1 2.3-.5 3.6-1.2a12 12 0 005.3-4.6c1.5-2.2 2.2-4.8 2.2-7.5H19.7c-.1 1-.4 3-1.3 4.6a5.4 5.4 0 01-2.4 1.8 5.5 5.5 0 01-6.4-1.4 5.4 5.4 0 01-1.4-3.4 5.5 5.5 0 01.4-3.9 5.5 5.5 0 012.5-3 5.3 5.3 0 012-.7h12l4.2-6.6z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="desktop-only">CHINMAY</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5M5.25 9.75V20.25h13.5V9.75" />
+            </svg>
+            Dashboard
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.5a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM3 20.25c1.5-1.8 3.9-2.7 6-2.7s4.5.9 6 2.7" />
+              <circle cx="12" cy="9" r="3.2" />
+            </svg>
+            Users
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 11.25M6.75 3.75h10.5a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5Z" />
+            </svg>
+            Verification
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" />
+            </svg>
+            User Stuck
+          </a>
+          <a class="nav-item active" href="#" aria-current="page">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 20.25h16.5M5.25 20.25V6.75l6.75-3 6.75 3v13.5M9.75 20.25v-4.5h4.5v4.5M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 13.5h.01M12 13.5h.01M15 13.5h.01" />
+            </svg>
+            CRM Activity
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3.75h7.5l3.75 3.75v12a1.5 1.5 0 0 1-1.5 1.5H6.75a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5ZM14.25 3.75V8.25H18" />
+            </svg>
+            Reports
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 10.5h7.5m-7.5 3.75h4.5M21 12a9 9 0 1 1-4.4-7.7M21 3.75V9h-5.25" />
+            </svg>
+            Chatbox
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75 21 20.25H3L12 3.75ZM12 9.75v4.5M12 17.25h.01" />
+            </svg>
+            Role Management
+          </a>
+          <a class="nav-item" href="#">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12a7.5 7.5 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-2-1.2l-.3-2.4h-4l-.3 2.4a7.5 7.5 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7.5 7.5 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 2 1.2l.3 2.4h4l.3-2.4a7.5 7.5 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z" />
+            </svg>
+            Settings
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ================= Content column ================= -->
+      <div class="content-column">
+        <!-- Top bar -->
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button class="icon-btn icon-btn--ghost" aria-label="Open menu">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <h1 class="module-name">CRM Activity</h1>
+            <span class="chip-primary">CFL (PL)</span>
+          </div>
+
+          <div class="top-bar-center">
+            <span class="chip-primary" title="Static mockup — value for reference only">
+              Bank Balance: ICICI bank : ₹ 42,58,310
+            </span>
+          </div>
+
+          <div class="top-bar-right">
+            <div class="top-search desktop-only">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+              </svg>
+              Search Customers, Loans, Mobile…
+            </div>
+            <button class="icon-btn icon-btn--ghost desktop-only" aria-label="Notifications">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.9 17.25a2.9 2.9 0 0 1-5.8 0M18 8.25a6 6 0 1 0-12 0c0 3.2-.8 4.9-1.5 5.9h15c-.7-1-1.5-2.7-1.5-5.9Z" />
+              </svg>
+            </button>
+            <div class="avatar">
+              RM
+              <span class="dot"></span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page -->
+        <main class="main-content">
+          <section class="card">
+            <!-- Card header -->
+            <div class="card-header">
+              <!-- Desktop header -->
+              <div class="header-row desktop-only">
+                <div class="card-title">CRM Activity</div>
+
+                <div class="header-actions">
+                  <button class="icon-btn" id="refreshBtn" title="Refresh">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.58m15.36 2A8 8 0 0 0 4.58 9m0 0H9m11 11v-5h-.58m0 0a8 8 0 0 1-15.36-2m15.36 2H15" />
+                    </svg>
+                  </button>
+
+                  <button class="icon-btn" id="downloadBtn" title="Download">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4-4 4m0 0-4-4m4 4V4" />
+                    </svg>
+                  </button>
+
+                  <div class="search-box">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="Name/Mobile no/Loan Id" />
+                  </div>
+
+                  <div class="filter-wrap">
+                    <button class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filterPanel">
+                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />
+                      </svg>
+                      Filters
+                    </button>
+                    <span class="filter-count" id="filterCount">3</span>
+
+                    <!-- Filter dropdown -->
+                    <div class="filter-panel" id="filterPanel" role="dialog" aria-label="Filters">
+                      <h4>Filters</h4>
+                      <p class="hint">Static mockup — controls are non-functional.</p>
+
+                      <div class="field">
+                        <label for="adminFilter">Admin</label>
+                        <select id="adminFilter">
+                          <option value="All">All</option>
+                          <option value="12">Ritesh Kulkarni</option>
+                          <option value="18">Pooja Nair</option>
+                          <option value="24">Amit Deshpande</option>
+                          <option value="31">Sneha Patil</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label for="deptFilter">Department</label>
+                        <select id="deptFilter">
+                          <option value="All">All</option>
+                          <option value="1">Collections</option>
+                          <option value="2">Sales</option>
+                          <option value="3">Customer Service</option>
+                          <option value="4">Legal</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label>Date Range <span class="req">*</span></label>
+                        <div class="date-row">
+                          <input type="date" id="startDate" value="2025-01-28" max="2025-01-28" />
+                          <span class="to">to</span>
+                          <input type="date" id="endDate" value="2025-01-28" max="2025-01-28" />
+                        </div>
+                      </div>
+
+                      <div class="panel-actions">
+                        <button type="button" class="reset" id="resetFilters">Reset</button>
+                        <button type="button" class="apply" id="applyFilters">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile header -->
+              <div class="mobile-only mobile-header">
+                <div class="top-row">
+                  <div class="card-title">CRM Activity</div>
+                  <div class="header-actions">
+                    <button class="icon-btn" title="Refresh">
+                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.58m15.36 2A8 8 0 0 0 4.58 9m0 0H9m11 11v-5h-.58m0 0a8 8 0 0 1-15.36-2m15.36 2H15" />
+                      </svg>
+                    </button>
+                    <button class="icon-btn" title="Download">
+                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4-4 4m0 0-4-4m4 4V4" />
+                      </svg>
+                    </button>
+                    <button class="icon-btn" title="Filters">
+                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="search-box">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                  </svg>
+                  <input type="text" placeholder="Name/Mobile no/Loan Id" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Active filter chips -->
+            <div class="chips-bar">
+              <span class="chip">
+                Admin: Ritesh Kulkarni
+                <button class="x" type="button" aria-label="Remove Admin filter">×</button>
+              </span>
+              <span class="chip">
+                Department: Collections
+                <button class="x" type="button" aria-label="Remove Department filter">×</button>
+              </span>
+              <!-- Date chip is non-removable in the app -->
+              <span class="chip">Date: 28/01/2025 - 28/01/2025</span>
+            </div>
+
+            <!-- Table -->
+            <div class="table-scroll">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th>Loan ID</th>
+                    <th>Name</th>
+                    <th>Mobile Number</th>
+                    <th>Source</th>
+                    <th>Product</th>
+                    <th>Disposition</th>
+                    <th style="text-align: right">Amount</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Timeline/Next Payment date/others</th>
+                    <th>Due Date</th>
+                    <th>Department</th>
+                    <th>Action By</th>
+                    <th>Created At</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="nowrap">CFL-100234</td>
+                    <td>
+                      <div class="name-cell">
+                        <a class="link-cell" href="#">Rahul Sharma</a>
+                        <svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-label="Pinned CRM">
+                          <path d="M16 9V4l1 1c.55.55 1 .45 1 0V2c0-.55-.45-1-1-1H7c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1l1-1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3Z" />
+                        </svg>
+                      </div>
+                    </td>
+                    <td class="nowrap">9876543210</td>
+                    <td class="nowrap">Outbound Call</td>
+                    <td class="nowrap">Personal Loan</td>
+                    <td class="cell nowrap">PTP (Promise to Pay)</td>
+                    <td><span class="amount">₹ 45,000.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Post-calling</span></td>
+                    <td class="cell">
+                      Customer confirmed payment by 30th Jan
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">30-01-2025 12:00 PM</td>
+                    <td class="cell nowrap">05-02-2025 12:00 PM</td>
+                    <td class="nowrap">Collections</td>
+                    <td class="nowrap">Ritesh Kulkarni</td>
+                    <td class="cell nowrap">28-01-2025 10:14 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100287</td>
+                    <td><a class="link-cell" href="#">Priya Menon</a></td>
+                    <td class="nowrap">9812345678</td>
+                    <td class="nowrap">Inbound Call</td>
+                    <td class="nowrap">Business Loan</td>
+                    <td class="cell nowrap">Not Interested (Already Paid)</td>
+                    <td><span class="amount">₹ 1,20,000.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Pre-calling</span></td>
+                    <td class="cell">
+                      Loan already closed via NEFT, requesting NOC
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">-</td>
+                    <td class="cell nowrap">02-02-2025 12:00 PM</td>
+                    <td class="nowrap">Customer Service</td>
+                    <td class="nowrap">Pooja Nair</td>
+                    <td class="cell nowrap">28-01-2025 11:02 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100312</td>
+                    <td>
+                      <div class="name-cell">
+                        <a class="link-cell" href="#">Amit Verma</a>
+                        <svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-label="Pinned CRM">
+                          <path d="M16 9V4l1 1c.55.55 1 .45 1 0V2c0-.55-.45-1-1-1H7c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1l1-1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3Z" />
+                        </svg>
+                      </div>
+                    </td>
+                    <td class="nowrap">9765432109</td>
+                    <td class="nowrap">Field Visit</td>
+                    <td class="nowrap">Personal Loan</td>
+                    <td class="cell nowrap">Follow Up (Call Not Connected)</td>
+                    <td><span class="amount">₹ 32,500.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">On Due</span></td>
+                    <td class="cell">
+                      Customer travelling, will connect after 2 PM
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">03-02-2025 12:00 PM</td>
+                    <td class="cell nowrap">10-02-2025 12:00 PM</td>
+                    <td class="nowrap">Collections</td>
+                    <td class="nowrap">Amit Deshpande</td>
+                    <td class="cell nowrap">28-01-2025 11:45 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100198</td>
+                    <td><a class="link-cell" href="#">Sneha Iyer</a></td>
+                    <td class="nowrap">9700112233</td>
+                    <td class="nowrap">WhatsApp</td>
+                    <td class="nowrap">Gold Loan</td>
+                    <td class="cell nowrap">CBC (Callback) -</td>
+                    <td><span class="amount">₹ 8,750.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">On Due</span></td>
+                    <td class="cell">
+                      EMI receipt shared on WhatsApp; awaiting confirmation from customer
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">-</td>
+                    <td class="cell nowrap">-</td>
+                    <td class="nowrap">Sales</td>
+                    <td class="nowrap">Sneha Patil</td>
+                    <td class="cell nowrap">28-01-2025 09:51 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100421</td>
+                    <td><a class="link-cell" href="#">Vikram Rao</a></td>
+                    <td class="nowrap">9988776655</td>
+                    <td class="nowrap">Outbound Call</td>
+                    <td class="nowrap">Business Loan</td>
+                    <td class="cell nowrap">Settlement (Partial Payment)</td>
+                    <td><span class="amount">₹ 2,50,000.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Post-calling</span></td>
+                    <td class="cell">
+                      Negotiated 60% settlement, legal team approval pending
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">07-02-2025 12:00 PM</td>
+                    <td class="cell nowrap">15-02-2025 12:00 PM</td>
+                    <td class="nowrap">Legal</td>
+                    <td class="nowrap">Ritesh Kulkarni</td>
+                    <td class="cell nowrap">28-01-2025 10:07 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100465</td>
+                    <td><a class="link-cell" href="#">Neha Joshi</a></td>
+                    <td class="nowrap">9123456780</td>
+                    <td class="nowrap">Inbound Call</td>
+                    <td class="nowrap">Personal Loan</td>
+                    <td class="cell nowrap">RTP (Refused to Pay)</td>
+                    <td><span class="amount">₹ 18,400.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Post-calling</span></td>
+                    <td class="cell">
+                      Claims employer salary delayed; escalation raised to team lead
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">-</td>
+                    <td class="cell nowrap">12-02-2025 12:00 PM</td>
+                    <td class="nowrap">Collections</td>
+                    <td class="nowrap">Pooja Nair</td>
+                    <td class="cell nowrap">28-01-2025 10:38 AM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100502</td>
+                    <td>
+                      <div class="name-cell">
+                        <a class="link-cell" href="#">Karan Malhotra</a>
+                        <svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-label="Pinned CRM">
+                          <path d="M16 9V4l1 1c.55.55 1 .45 1 0V2c0-.55-.45-1-1-1H7c-.55 0-1 .45-1 1v3c0 .55.45 1 1 1l1-1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3Z" />
+                        </svg>
+                      </div>
+                    </td>
+                    <td class="nowrap">9090909090</td>
+                    <td class="nowrap">Branch Visit</td>
+                    <td class="nowrap">Gold Loan</td>
+                    <td class="cell nowrap">Paid (Receipt Issued)</td>
+                    <td><span class="amount">₹ 65,000.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Pre-calling</span></td>
+                    <td class="cell">
+                      Full payment received at branch counter; receipt no. 88231
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">-</td>
+                    <td class="cell nowrap">20-01-2025 12:00 PM</td>
+                    <td class="nowrap">Customer Service</td>
+                    <td class="nowrap">Amit Deshpande</td>
+                    <td class="cell nowrap">28-01-2025 12:19 PM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100544</td>
+                    <td><a class="link-cell" href="#">Deepa Krishnan</a></td>
+                    <td class="nowrap">9345678123</td>
+                    <td class="nowrap">Outbound Call</td>
+                    <td class="nowrap">Business Loan</td>
+                    <td class="cell nowrap">Follow Up (Busy)</td>
+                    <td><span class="amount">₹ 1,05,000.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">On Due</span></td>
+                    <td class="cell">
+                      Call busy thrice; retry scheduled post 6 PM
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">29-01-2025 12:00 PM</td>
+                    <td class="cell nowrap">08-02-2025 12:00 PM</td>
+                    <td class="nowrap">Collections</td>
+                    <td class="nowrap">Sneha Patil</td>
+                    <td class="cell nowrap">28-01-2025 01:05 PM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100577</td>
+                    <td><a class="link-cell" href="#">Suresh Pillai</a></td>
+                    <td class="nowrap">9281234567</td>
+                    <td class="nowrap">Email</td>
+                    <td class="nowrap">Personal Loan</td>
+                    <td class="cell nowrap">Dispute (Charges)</td>
+                    <td><span class="amount">₹ 12,300.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Post-calling</span></td>
+                    <td class="cell">
+                      Disputes late payment charges; waiver request under review
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">-</td>
+                    <td class="cell nowrap">18-02-2025 12:00 PM</td>
+                    <td class="nowrap">Customer Service</td>
+                    <td class="nowrap">Pooja Nair</td>
+                    <td class="cell nowrap">28-01-2025 01:42 PM</td>
+                  </tr>
+
+                  <tr>
+                    <td class="nowrap">CFL-100603</td>
+                    <td><a class="link-cell" href="#">Farhan Khan</a></td>
+                    <td class="nowrap">9198123456</td>
+                    <td class="nowrap">Outbound Call</td>
+                    <td class="nowrap">Gold Loan</td>
+                    <td class="cell nowrap">PTP (Promise to Pay)</td>
+                    <td><span class="amount">₹ 27,800.00</span></td>
+                    <td class="nowrap"><span class="tag-pre">Pre-calling</span></td>
+                    <td class="cell">
+                      Committed payment on salary credit date 1st Feb
+                      <button class="read-more" type="button">Read More</button>
+                    </td>
+                    <td class="cell nowrap">01-02-2025 12:00 PM</td>
+                    <td class="cell nowrap">05-02-2025 12:00 PM</td>
+                    <td class="nowrap">Sales</td>
+                    <td class="nowrap">Ritesh Kulkarni</td>
+                    <td class="cell nowrap">28-01-2025 02:11 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty state (hidden by default; used by the demo toggle) -->
+            <div class="empty-state" id="emptyState">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.75 12 4.5l8.25 5.25v9a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-9ZM9 12.75h6M9 16.5h3" />
+              </svg>
+              <h3>No data found</h3>
+              <p>
+                No CRM activity data found for the selected filters. Try adjusting
+                your search criteria or refresh to see results.
+              </p>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+              <span class="showing" id="showingText">Showing 1 to 10 of 128 items</span>
+              <div class="pager">
+                <button class="page-btn" type="button" title="First page" disabled>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button class="page-btn" type="button" title="Previous page" disabled>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button class="page-btn current" type="button">1</button>
+                <button class="page-btn" type="button">2</button>
+                <button class="page-btn" type="button">3</button>
+                <button class="page-btn" type="button">4</button>
+                <button class="page-btn" type="button">5</button>
+                <button class="page-btn" type="button" title="Next page">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+                <button class="page-btn" type="button" title="Last page">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Static mockup helpers only — no data fetching, no framework.
+      (function () {
+        // Filters dropdown
+        var filterBtn = document.getElementById("filterBtn");
+        var filterPanel = document.getElementById("filterPanel");
+        filterBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = filterPanel.classList.toggle("open");
+          filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", function (e) {
+          if (!filterPanel.contains(e.target) && e.target !== filterBtn) {
+            filterPanel.classList.remove("open");
+            filterBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        // Demo toggle: click the "Showing … items" text to preview the empty state.
+        var showingText = document.getElementById("showingText");
+        var emptyState = document.getElementById("emptyState");
+        var tableScroll = document.querySelector(".table-scroll");
+        var pagination = document.querySelector(".pagination");
+        var chipsBar = document.querySelector(".chips-bar");
+        var empty = false;
+        showingText.style.cursor = "pointer";
+        showingText.title = "Click to toggle the empty-state preview";
+        showingText.addEventListener("click", function () {
+          empty = !empty;
+          tableScroll.style.display = empty ? "none" : "";
+          emptyState.style.display = empty ? "flex" : "none";
+          chipsBar.style.display = empty ? "none" : "";
+          pagination.style.display = empty ? "none" : "";
+        });
+      })();
+    </script>
+  </body>
+</html>
